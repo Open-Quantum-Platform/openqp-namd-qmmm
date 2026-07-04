@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openqp-namd-qmmm"
+version = "0.0.1"
+description = "Nonadiabatic dynamics (NAMD / SOC-NAMD) and ESPF QM/MM embedding for OpenQP"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "OpenQP developers" }]
+keywords = ["quantum-chemistry", "nonadiabatic-dynamics", "surface-hopping", "qm/mm", "mrsf-tddft", "openqp"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+# Pure-Python layer on top of a compiled OpenQP core (built with the dynamics
+# kernels: -DENABLE_NAMD=ON -DENABLE_QMMM=ON, which are the defaults).
+dependencies = [
+    "openqp",
+    "numpy",
+    "scipy",
+]
+
+[project.optional-dependencies]
+# The ESPF QM/MM backend. Gas-phase NAMD/SOC-NAMD does not need it.
+openmm = ["openmm>=8"]
+
+# Entry points that let the core discover this package's runtypes/config will be
+# added once the dispatch seam lands (extraction steps 2-3):
+# [project.entry-points."openqp.runtypes"]
+# namd = "openqp_namd_qmmm.dynamics.runfunc:compute_namd"
+# md   = "openqp_namd_qmmm.qmmm.md:compute_md"
+
+[project.urls]
+Homepage = "https://github.com/Open-Quantum-Platform/openqp-namd-qmmm"
+OpenQP = "https://github.com/Open-Quantum-Platform/openqp"
+Documentation = "https://open-quantum-platform.github.io/openqp-docs/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openqp_namd_qmmm"]
